@@ -1,0 +1,94 @@
+{% extends "core/base.html" %}
+{% block title %}Home{% endblock title %}
+{% block content %}
+
+<!-- Hero Section -->
+<div class="text-center mb-5">
+  <h1 class="page-title text-center">
+    <i class="bi bi-qr-code-scan"></i> PJ Petrol Pump Payment
+  </h1>
+  <p class="page-subtitle">Fast, Secure, and Easy QR Code Payment System</p>
+</div>
+
+<!-- Features Section -->
+<div class="row g-4">
+  <!-- Generate QR Card -->
+  <div class="col-md-6 col-lg-4">
+    <div class="feature-card">
+      <i class="fas fa-plus-circle"></i>
+      <h3>Generate QR Code</h3>
+      <p>Create a unique QR code for payment using your mobile number. Perfect for fuel pump transactions and quick payments.</p>
+      <a href="{% url 'generate_qr' %}" class="btn btn-primary btn-lg w-100">
+        <i class="fas fa-arrow-right"></i> Generate Now
+      </a>
+    </div>
+  </div>
+
+  <!-- Scan QR Card -->
+  <div class="col-md-6 col-lg-4">
+    <div class="feature-card">
+      <i class="fas fa-camera"></i>
+      <h3>Scan QR Code</h3>
+      <p>Upload or scan a QR code to verify payment information. Verify transactions instantly with our secure scanner.</p>
+      <a href="{% url 'scan_qr' %}" class="btn btn-primary btn-lg w-100">
+        <i class="fas fa-arrow-right"></i> Scan Now
+      </a>
+    </div>
+  </div>
+
+  <!-- How It Works Card -->
+  <div class="col-md-6 col-lg-4">
+    <div class="feature-card">
+      <i class="fas fa-info-circle"></i>
+      <h3>How It Works</h3>
+      <p>Enter your mobile number, generate a QR code, and share it for payments. Or upload an existing QR code to decode it.</p>
+      <button class="btn btn-primary btn-lg w-100" data-bs-toggle="modal" data-bs-target="#howItWorksModal">
+        <i class="fas fa-book"></i> Learn More
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Features Section -->
+<div class="row g-4 mt-5">
+  <div class="col-lg-6">
+    <div class="form-card">
+      <h2><i class="fas fa-shield-alt"></i> Secure</h2>
+      <p>Your payment information is encrypted and secured with industry-standard protocols. Your data is always protected.</p>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="form-card">
+      <h2><i class="fas fa-bolt"></i> Fast</h2>
+      <p>Generate and scan QR codes in seconds. Our system processes transactions instantly without any delays.</p>
+    </div>
+  </div>
+</div>
+
+<!-- How It Works Modal -->
+<div class="modal fade" id="howItWorksModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title"><i class="fas fa-book"></i> How It Works</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <h6 class="text-primary fw-bold">Step 1: Generate QR</h6>
+          <p>Enter your 10-digit mobile number and add payment details, then generate your unique QR code.</p>
+        </div>
+        <div class="mb-3">
+          <h6 class="text-primary fw-bold">Step 2: Share QR</h6>
+          <p>Download the generated QR code and share it with customers or display it at the pump.</p>
+        </div>
+        <div class="mb-3">
+          <h6 class="text-primary fw-bold">Step 3: Scan & Verify</h6>
+          <p>Upload the QR code image to scan and verify the payment information instantly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock content %}
